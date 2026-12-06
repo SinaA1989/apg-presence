@@ -13,11 +13,16 @@
     "statement": "The public Etherscan page displayed Message Signature Verified for the exact archived address, message, and signature."
   },
   "independent_recovery": {
-    "status": "NOT_RUN_IN_THIS_CHANGE",
-    "required_result": "0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2"
+    "status": "VERIFIED_IN_CI",
+    "method": "ethers 6.17.0 verifyMessage over the exact archived message bytes and signature",
+    "recovered_address": "0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2",
+    "test": "tests/root-presence-344177.test.mjs",
+    "tested_commit": "a868668b834def51ac068451012581fa2981e118",
+    "workflow_run": 47685515828,
+    "conclusion": "success"
   },
   "classification": {
-    "wallet_control_at_signed_time": "FACT_FROM_PUBLIC_VERIFICATION_SOURCE",
+    "wallet_control_at_signed_time": "FACT_FROM_EIP191_RECOVERY",
     "current_active_proof": "EXPIRED",
     "payment_or_asset_ownership": "NOT_ESTABLISHED",
     "zero_address_signature": "NOT_ESTABLISHED",
