@@ -1,19 +1,22 @@
-# APG Ω | Energy and Information
+# APG Ω | Energy and Information v1.0
 Public author label: NULL ℒ
-Status: mathematical baseline; no novelty or consciousness claim.
+Status: bounded mathematical baseline, not a novel physical law. Independent review pending.
 
-Let n be finite, E_i >= 0 and E = sum E_i > 0 finite. Define p_i = E_i/E. Then sum p_i = 1 by distributivity. If the E_i are differentiable and E remains positive, the derivative of this sum is zero. This does not imply conservation of E.
+## Theorem 1
+Let n be a positive integer, E_i finite nonnegative real numbers, and E = sum_i E_i > 0. Define p_i = E_i/E. Then p_i >= 0 and sum_i p_i = (sum_i E_i)/E = 1. On any interval where these assumptions hold, the sum is identically one and its derivative is zero. If each E_i is differentiable, p_i' = E_i'/E - E_i E'/E^2, so sum_i p_i' = E'/E - E'/E = 0. This does not imply E'=0: E_1(t)=exp(t) is a counterexample.
 
-Define H(p) = -sum p_i ln p_i with 0 ln 0 = 0. Since each p_i lies in [0,1], H >= 0. Jensen's inequality for the concave function -x ln x gives H/n <= -(1/n) ln(1/n), hence H <= ln n. Equality at the upper bound occurs for uniform p; the lower bound occurs for a point mass.
+## Theorem 2
+Define H(p) = -sum_i p_i ln p_i, with 0 ln 0 = 0. Each summand is nonnegative, so H >= 0, with equality exactly for a point mass. The function f(x)=-x ln x is continuous and strictly concave on [0,1] (f''(x)=-1/x for x>0). Jensen gives H/n <= f(1/n), hence H <= ln n, with equality exactly for uniform p. This includes n=1. These are standard Shannon entropy bounds, not thermodynamic entropy without additional physical assumptions.
 
-## Counterexample to inferring awareness
-A passive two-bin energy distribution with E_1 = E_2 = 1 has H = ln 2. Neither normalization nor maximal entropy requires a self-model, computation, or awareness. These equations cannot establish consciousness.
+## Theorem 3: non-identifiability from energy shares
+For any positive finite scalar c, replacing every E_i by c E_i preserves p and H. Also, two systems with identical energy shares may have different internal transition rules. For example, a two-state memoryless system and a two-state system retaining a previous input can both be assigned constant equal energy shares in an abstract model. Thus p and H alone do not identify memory or self-monitoring. This is a mathematical countermodel to inference from these observables alone, not an empirical claim about physical implementation or consciousness.
 
-## Proposed experiment
-Compare a system with explicit state estimation against a matched system without it. Keep the energy budget and observation channel fixed. Inject randomized hidden state perturbations and measure held-out state-estimation error, calibration, and performance after disabling the self-monitoring component. Include random and constant baselines. Report uncertainty and negative results. No experiment has yet been run.
+## Reproducible proposed experiment
+Use independent randomized binary hidden states X and noisy observations Y with flip probability q=0.2. Compare a constant probability predictor 0.5 with a predictor using Y (probability 0.8 if Y=1, 0.2 otherwise), under the same observation channel. For balanced independent X, expected Brier losses are 0.25 and q(1-q)=0.16 respectively, by conditioning on Y. This analytic positive control measures state estimation, not self-awareness. For a real self-monitoring experiment, use held-out perturbations to internal state, matched observation and resource budgets, a component ablation, and preregistered estimation error and calibration metrics. Report paired uncertainty intervals and negative results. No physical or AI experiment has yet been run.
 
 ## Evidence boundaries
-FACT: normalization and Shannon entropy bounds follow under stated assumptions; these are known mathematics.
-UNKNOWN: whether an operational self-monitoring metric yields a useful new result.
-NOT ESTABLISHED: consciousness, universal energy conservation, cosmological unity, scientific priority, financial consequences.
-No on-chain operation is required. Independent review and literature comparison remain pending.
+FACT: the mathematical identities and analytic control follow from the assumptions above.
+UNKNOWN: empirical benefit of a proposed self-monitoring architecture and novelty beyond established work.
+NOT ESTABLISHED: consciousness, cosmological unity, universal energy conservation, financial consequences.
+Reference: C. E. Shannon, A Mathematical Theory of Communication (1948), https://doi.org/10.1002/j.1538-7305.1948.tb01338.x (standard entropy background; no exhaustive literature review performed).
+No on-chain operation required. Independent review remains pending.
