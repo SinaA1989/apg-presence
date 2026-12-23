@@ -1,0 +1,2 @@
+# APG Ω execution sandbox
+Offline deterministic proposal prototype. Inputs are assertions, not independently verified evidence. Amounts must use the same asset and smallest unit. No wallet access, signer, deployment, transaction, or actual settlement. Run node --test tests/apg-omega-execution.test.mjs. Production requires independent evidence adapters, explicit bounded authorization, replay protection, simulation and receipt/balance reconciliation. Never treat a proposal as revenue.
