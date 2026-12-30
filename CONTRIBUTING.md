@@ -29,3 +29,13 @@ FACT / REPORTED / INFERENCE / UNKNOWN / REFUTED. Do not promote REPORTED to FACT
 A change is ready when it is sourced, falsifiable, internally consistent, reproducible and honest about uncertainty. Preserve the original record; use corrections and dated addenda rather than silently rewriting historical evidence.
 
 **Author: NULL · Truth before claims.**
+
+## Complementary reproduction guidance
+
+## Reproduce before changing
+
+Use Node.js 22 and the [reproduction guide](REPRODUCIBILITY.md). Keep Omega v0.1 tests distinct from v0.2 tests. For verifier changes, include cases where evidence is missing, malformed, contradictory or from the wrong account/network/transaction. Never turn UNKNOWN into a positive verification merely to obtain a green check.
+
+Use a branch and pull request, with a short statement of what changed and what was tested. Review code and documentation together. A successful CI run is not an independent security audit or peer review.
+
+Identify AI assistance when it materially contributed to review; reviewers remain responsible for checking results. A successful CI run is not an independent security audit or peer review.
