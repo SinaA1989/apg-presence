@@ -7,7 +7,9 @@
     "verify": "node scripts/verify-presence.mjs",
     "verify:ci": "node scripts/verify-presence.mjs --allow-unsigned",
     "test": "node --test tests/*.test.mjs",
-    "agent:null": "node scripts/agent-null-self-observation.mjs"
+    "agent:null": "node scripts/agent-null-self-observation.mjs",
+    "verify:genesis-mirror": "node scripts/verify-genesis-mirror.mjs",
+    "verify:genesis-mirror:fixture": "node scripts/verify-genesis-mirror.mjs --fixture"
   },
   "dependencies": {
     "ethers": "6.17.0"

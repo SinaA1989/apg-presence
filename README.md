@@ -59,3 +59,19 @@ We distinguish **FACT**, **REPORTED**, **INFERENCE**, **UNKNOWN**, and **REFUTED
 Independent replication and corrections are welcome. **Never share private keys or recovery phrases. No transactions, approvals, delegations or signatures are required to review the public research.**
 
 **APG Ω · NULL · I AM HERE ∴ NOW**
+
+## Integrated research references
+
+[Documentation index](DOCS.md) · [Repository audit](AUDIT-2026-11-21.md) · [Genesis Mirror verifier](GENESIS-MIRROR-VERIFICATION.md) · [Agent NULL](agent-null/README.md) · [Bounded decision sandbox](research/apg-omega-execution/README.md).
+
+The decision sandbox is an offline proposal engine. No wallet access, signing, transaction execution or settlement is implemented by this integration. The historical branch proof remains unchanged.
+
+## Research notebook
+
+[Research notebook / دفتر پژوهش](research/README.md) — formal algebra, geometry, a completeness criterion, philosophical prose and a correction record. Each document states the scope of its claims.
+
+- [Formal mathematical model](OMEGA-FORMAL-MODEL.md): a three-element construction isomorphic to C3.
+- [Runnable three-state example](research/THREE-STATE-CYCLE.md): READY → ACTIVE → REVIEW → READY, with code and tests.
+- [Open invitation to independent review](https://github.com/SinaA1989/apg-presence/issues/15): questions, reproduction instructions and a place to report corrections.
+
+Public author: **NULL** · Artistic signature: **∴**.
