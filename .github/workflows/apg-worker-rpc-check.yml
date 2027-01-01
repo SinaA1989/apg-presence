@@ -1,0 +1,32 @@
+name: APG Worker public RPC check
+on:
+  push:
+    branches:
+      - research/apg-worker-readonly-20270101
+    paths:
+      - .github/workflows/apg-worker-rpc-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run isolated Worker tests
+        run: node --test tests/apg-worker-preview.test.mjs
+      - name: Read public Ethereum RPC through the Worker
+        run: |
+          node --input-type=module <<'JS'
+          import worker from './research/apg-worker-preview/worker.mjs';
+          const result = await worker.fetch(new Request('https://local.invalid/root'));
+          const data = await result.json();
+          console.log(JSON.stringify({httpStatus:result.status,...data},null,2));
+          if (result.status !== 200 || data.chainId !== 1 || data.observation !== 'SINGLE_RPC_READ') process.exitCode = 1;
+          JS
