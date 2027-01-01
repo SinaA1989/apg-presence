@@ -1,0 +1,51 @@
+name: APG Worker release readiness
+on:
+  push:
+    branches: [main]
+    paths:
+      - wrangler.jsonc
+      - research/apg-worker-preview/**
+      - research/apg-omega-execution/**
+      - .github/workflows/apg-worker-release-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify read-only engine and Worker
+        run: node --test tests/apg-omega-execution.test.mjs tests/apg-worker-preview.test.mjs
+      - name: Bundle target Worker without publishing
+        run: npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/apg-worker"
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Check public production endpoints without following login redirects
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          const base = 'https://spring-mode-2fd2.sinajafari1989.workers.dev';
+          const out = {};
+          for (const path of ['/health','/root']) {
+            try {
+              const res = await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{accept:'application/json'}});
+              let body; try { body = await res.json(); } catch {}
+              let status = 'UNEXPECTED_RESPONSE';
+              if ([301,302,303,307,308,401,403].includes(res.status)) status='ACCESS_OR_REDIRECT';
+              else if (res.ok && body?.service==='APG_OMEGA' && body.mode==='READ_ONLY' && body.signing===false && body.financialExecution===false && body.settlement==='UNVERIFIED') {
+                if (path==='/health' && body.engine==='LOADED' && body.decision?.decision==='HOLD') status='VERIFIED_READ_ONLY';
+                if (path==='/root' && body.chainId===1 && body.root?.toLowerCase()==='0xc124e0b40d3afa80836c146eb2919b617b4d6cb2' && /^0x[0-9a-f]{64}$/i.test(body.blockHash) && /^\d+$/.test(body.balanceWei)) status='VERIFIED_READ_ONLY';
+              } else if (res.status===503) status='RPC_OR_SERVICE_UNAVAILABLE';
+              out[path]={httpStatus:res.status,status};
+            } catch {out[path]={status:'UNREACHABLE'};}
+          }
+          console.log('APG_PRODUCTION_CHECK '+JSON.stringify(out));
+          if(Object.values(out).some(x=>x.status!=='VERIFIED_READ_ONLY')) console.log('::warning::Production not verified by this anonymous probe. Check authenticated deployment and Access policy. A green build is not proof of production.');
+          JS
