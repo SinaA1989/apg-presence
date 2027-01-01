@@ -1,3 +1,4 @@
+import { observeRoot } from "../apg-omega-execution/independent-observation.mjs";
 import { evaluate } from "../apg-omega-execution/engine.mjs";
 
 const ROOT = "0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2";
@@ -5,8 +6,8 @@ const RPC = "https://ethereum-rpc.publicnode.com";
 const POLICY = Object.freeze({ mode: "READ_ONLY", signing: false, financialExecution: false, settlement: "UNVERIFIED" });
 const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-async function readRpc(fetcher, method, params) {
-  const response = await fetcher(RPC, {
+async function readRpc(fetcher, method, params, source = RPC) {
+  const response = await fetcher(source, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
@@ -28,6 +29,10 @@ export function makeWorker(fetcher = globalThis.fetch) {
       if (path === "/" || path === "/health") {
         const decision = evaluate({ gross: 0n, costs: 0n, independentRevenue: false, evidenceVerified: false, riskApproved: false });
         return json({ service: "APG_OMEGA", engine: "LOADED", decision, ...POLICY });
+      }
+      if (path === "/root/independent") {
+        const observation = await observeRoot({root: ROOT, sources: [RPC, "https://eth.llamarpc.com"], readRpc: (source, method, params) => readRpc(fetcher, method, params, source)});
+        return json({service: "APG_OMEGA", ...observation, ...POLICY, decision: "HOLD", reasonForHold: "NO_VERIFIED_INDEPENDENT_REVENUE"}, observation.observation === "UNKNOWN" ? 503 : 200);
       }
       if (path !== "/root") return json({ error: "NOT_FOUND", ...POLICY }, 404);
       try {
