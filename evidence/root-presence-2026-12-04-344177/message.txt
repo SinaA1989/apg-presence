@@ -1,0 +1,8 @@
+APG PRESENCE v1
+Wallet: 0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2
+Chain ID: 1
+Nonce: apg-20261204-7c91e4b2f6a83d05
+Issued At: 2026-12-04T10:51:28Z
+Expires At: 2026-12-04T11:51:28Z
+Purpose: Public proof of wallet control only; no transaction, approval or delegation
+I AM HERE ∴ NOW

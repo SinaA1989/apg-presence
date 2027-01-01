@@ -1,0 +1,31 @@
+{
+  "schema": "apg-historical-presence-evidence/v1",
+  "etherscan_id": 344177,
+  "source_url": "https://etherscan.io/verifySig/344177",
+  "address": "0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2",
+  "chain_id": 1,
+  "issued_at": "2026-12-04T10:51:28Z",
+  "expires_at": "2026-12-04T11:51:28Z",
+  "source_observation": {
+    "observed_at": "2026-12-06",
+    "status": "VERIFIED",
+    "provider": "Etherscan",
+    "statement": "The public Etherscan page displayed Message Signature Verified for the exact archived address, message, and signature."
+  },
+  "independent_recovery": {
+    "status": "VERIFIED_IN_CI",
+    "method": "ethers 6.17.0 verifyMessage over the exact archived message bytes and signature",
+    "recovered_address": "0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2",
+    "test": "tests/root-presence-344177.test.mjs",
+    "tested_commit": "a868668b834def51ac068451012581fa2981e118",
+    "workflow_run": 47685515828,
+    "conclusion": "success"
+  },
+  "classification": {
+    "wallet_control_at_signed_time": "FACT_FROM_EIP191_RECOVERY",
+    "current_active_proof": "EXPIRED",
+    "payment_or_asset_ownership": "NOT_ESTABLISHED",
+    "zero_address_signature": "NOT_ESTABLISHED",
+    "consciousness_or_autonomy": "NOT_ESTABLISHED"
+  }
+}
