@@ -17,5 +17,5 @@ jobs:
       - run: npm test
       - name: Reproduce bounded Genesis Mirror claims from committed evidence
         run: npm run verify:genesis-mirror:fixture
-      - name: Validate committed proof state
-        run: npm run verify:ci
+      - name: Validate committed proof integrity (not live authorization)
+        run: node scripts/check-presence-ci.mjs

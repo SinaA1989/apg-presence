@@ -1,0 +1,46 @@
+name: APG WETH zero withdrawal read-only simulation
+on:
+  push:
+    branches:
+      - research/apg-worker-readonly-20270101
+    paths:
+      - .github/workflows/apg-withdraw-zero-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Simulate standard WETH withdraw(0) without signature or broadcast
+        run: |
+          node --input-type=module <<'JS'
+          const rpc='https://ethereum-rpc.publicnode.com';
+          const from='0xc124e0b40d3afa80836c146eb2919b617b4d6cb2';
+          const to='0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
+          const tx={from,to,value:'0x0',data:'0x2e1a7d4d'+'0'.repeat(64),gas:'0x30d40'};
+          let id=0;
+          async function call(method,params){
+            const r=await fetch(rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params}),signal:AbortSignal.timeout(15000)});
+            if(!r.ok) throw Error('HTTP '+r.status);
+            const j=await r.json(); if(j.error) throw Error(JSON.stringify(j.error)); if(!('result' in j)) throw Error('Missing result'); return j.result;
+          }
+          const chain=await call('eth_chainId',[]);
+          if(chain!=='0x1') throw Error('Wrong chain');
+          const block=await call('eth_getBlockByNumber',['finalized',false]);
+          const code=await call('eth_getCode',[to,block.number]);
+          if(!code || code==='0x') throw Error('No target code');
+          const eth=await call('eth_getBalance',[from,block.number]);
+          const weth=await call('eth_call',[{to,data:'0x70a08231'+from.slice(2).padStart(64,'0')},block.number]);
+          const result={chainId:chain,block:block.number,blockHash:block.hash,from,to,amountWei:'0',ethBeforeWei:BigInt(eth).toString(),wethBeforeWei:BigInt(weth).toString(),signed:false,broadcast:false};
+          try {result.callResult=await call('eth_call',[tx,block.number]);result.simulation='SUCCESS';} catch(e){result.simulation='UNKNOWN_OR_REVERT';result.callError=e.message;}
+          try {result.estimateGas=BigInt(await call('eth_estimateGas',[tx,block.number])).toString();} catch(e){result.estimateError=e.message;}
+          try {const trace=await call('debug_traceCall',[tx,block.number,{tracer:'callTracer',timeout:'5s'}]); result.trace=trace;}catch(e){result.traceUnavailable=e.message;}
+          const check=await call('eth_getBlockByNumber',[block.number,false]);
+          if(check.hash!==block.hash) throw Error('Block hash mismatch');
+          console.log('APG_SIMULATION_RESULT '+JSON.stringify(result));
+          JS

@@ -1,0 +1,10 @@
+// Use only with the existing Cloudflare Access policy and after passing CI.
+// Verify target account, routes and bindings against the active version first.
+{
+  "name": "spring-mode-2fd2",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true
+}

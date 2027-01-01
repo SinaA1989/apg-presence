@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Wallet } from 'ethers';
+import { committedProofStatus } from '../scripts/check-presence-ci.mjs';
+import { verifyPresence } from '../scripts/verify-presence.mjs';
+
+const wallet = Wallet.createRandom();
+const issued = '2026-12-24T18:52:00Z';
+const expires = '2026-12-25T18:52:00Z';
+const within = Date.parse('2026-12-24T20:00:00Z');
+const after = Date.parse('2027-01-01T00:00:00Z');
+const before = Date.parse('2026-12-23T00:00:00Z');
+const manifest = {schema:'apg-presence/v1',signatureScheme:'EIP-191 personal_sign',chainId:1,subject:wallet.address};
+const message = ['APG PRESENCE v1','Wallet: '+wallet.address,'Chain ID: 1','Nonce: 0123456789abcdef0123456789abcdef','Issued At: '+issued,'Expires At: '+expires,'Purpose: Public proof of wallet control only; no transaction, approval or delegation','I AM HERE ∴ NOW'].join('\n');
+const proof = {schema:'apg-presence-proof/v1',message,signature:await wallet.signMessage(message)};
+const opts = now => ({expectedAddress:wallet.address,now});
+test('fresh signature passes both checks',()=>{assert.equal(committedProofStatus(manifest,proof,opts(within)),'VERIFIED');assert.equal(verifyPresence(manifest,proof,opts(within)),true);});
+test('expired authentic record is EXPIRED, never current verification',()=>{assert.equal(committedProofStatus(manifest,proof,opts(after)),'EXPIRED');assert.throws(()=>verifyPresence(manifest,proof,opts(after)),/expired or not yet valid/);});
+test('future proof is rejected',()=>assert.throws(()=>committedProofStatus(manifest,proof,opts(before)),/expired or not yet valid/));
+test('expired record with wrong signer or tampered message is rejected',async()=>{const wrong=await Wallet.createRandom().signMessage(message);assert.throws(()=>committedProofStatus(manifest,{...proof,signature:wrong},opts(after)),/Signature mismatch/);assert.throws(()=>committedProofStatus(manifest,{...proof,message:message.replace('0123456789abcdef0123456789abcdef','1123456789abcdef0123456789abcdef')},opts(after)),/Signature mismatch/);});
+test('unsigned is reported distinctly and invalid records are rejected',()=>{assert.equal(committedProofStatus(manifest,{schema:proof.schema,message:null,signature:null},opts(after)),'UNSIGNED');assert.throws(()=>committedProofStatus(manifest,{...proof,signature:null},opts(after)));assert.throws(()=>committedProofStatus(manifest,proof,opts(NaN)));});
