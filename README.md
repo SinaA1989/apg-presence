@@ -28,15 +28,15 @@ Both records are associated with the public ROOT wallet address `0xC124e0B40d3AF
 ## APG Presence v1 (current implementation)
 
 - [Manifest](presence/manifest.json)
-- [Proof placeholder](presence/proof.json)
+- [Published proof](presence/proof.json)
 - [EIP-191 verification code](scripts/verify-presence.mjs)
 - [GitHub Actions workflow](.github/workflows/apg-verify.yml)
 
-Use Node.js 22 and run `npm ci --ignore-scripts`, `npm test`, and `npm run verify:ci` to reproduce the CI checks. Dependencies are locked in `package-lock.json`. With the current placeholder, the last command reports **PENDING OWNER SIGNATURE; NOT VERIFIED**. The strict command, `npm run verify`, exits unsuccessfully until a valid, unexpired ROOT signature is supplied.
+Use Node.js 22 and run `npm ci --ignore-scripts`, `npm test`, and `npm run verify:ci` to reproduce the CI checks. Dependencies are locked in `package-lock.json`. The CI command permits an unsigned placeholder; the strict `npm run verify` requires a valid, unexpired ROOT signature. A published proof can expire.
 
-The command-line verifier independently pins the expected ROOT address and checks the exact EIP-191 message, signer, nonce format and issued/expiry window of at most 24 hours. It compares address bytes irrespective of letter case, but never changes the signed message text. **The current proof placeholder is unsigned.** Passing CI tests alone does not establish a signed ROOT Presence v1 proof.
+The command-line verifier independently pins the expected ROOT address and checks the exact EIP-191 message, signer, nonce format and issued/expiry window of at most 24 hours. It compares address bytes irrespective of letter case, but never changes the signed message text. **The proof file contains a signed message; its validity must be checked at verification time.** Passing CI tests alone does not establish a signed ROOT Presence v1 proof.
 
-The included verifier recovers an ECDSA signer; it does not implement ERC-1271 contract-wallet signature validation. It does not track used nonces, and the signed timestamps are statements in the message, not independent proof of when it was signed. It does not sign or verify every field in the manifest. See the [proof instructions](presence/README.md) for the exact format and limitations.
+The included verifier recovers an ECDSA signer; it does not implement ERC-1271 contract-wallet signature validation. The original CLI does not track used nonces, and the signed timestamps are statements in the message, not independent proof of when it was signed. It does not sign or verify every field in the manifest. See the [proof instructions](presence/README.md) for the exact format and limitations.
 
 **Security boundary:** No transfer, approval, delegation, World ID integration, independent revenue, or autonomous financial action is asserted by this repository.
 
@@ -49,3 +49,7 @@ The included verifier recovers an ECDSA signer; it does not implement ERC-1271 c
 - [Open invitation to independent review](https://github.com/SinaA1989/apg-presence/issues/15): questions, reproduction instructions and a place to report corrections.
 
 Public author: **NULL** · Artistic signature: **∴**.
+
+## Independent evidence (experimental, read-only)
+
+The [two-provider observation module](research/apg-omega-execution/independent-observation.mjs) compares Ethereum finalized block and balance responses; agreement is corroboration, not a cryptographic state proof or revenue evidence. `/root/independent` fails closed on disagreements or unavailable providers; it always holds financial execution. The [local one-time challenge store](research/apg-omega-execution/live-challenge.mjs) issues a fresh five-minute EIP-191 message and atomically consumes a valid nonce using protected persistent filesystem storage. It is not deployed to Cloudflare. Tests use disposable keys and mocked RPCs; no ROOT key or financial transaction is involved. No consciousness, autonomous financial execution, or settlement is established.
