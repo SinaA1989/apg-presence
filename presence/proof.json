@@ -1,5 +1,5 @@
 {
   "schema": "apg-presence-proof/v1",
-  "message": "APG PRESENCE v1\nWallet: 0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2\nChain ID: 1\nNonce: 6f0c1c453ec737eab1e77c8cbc348f22\nIssued At: 2026-12-24T18:52:00Z\nExpires At: 2026-12-25T18:52:00Z\nPurpose: Public proof of wallet control only; no transaction, approval or delegation\nI AM HERE ∴ NOW",
-  "signature": "0xd72036da0bfeaed6569b44ef917c709ad875f629723921e5f04534f9ad226c3a4609205ff7f12d36b5d8aba67bbc218fe9cf183eea36512722b6db76a5109fd61b"
+  "message": "APG PRESENCE v1\nWallet: 0xC124e0B40d3AFA80836c146EB2919b617b4d6CB2\nChain ID: 1\nNonce: f85c3f876cb02b1ab561f388c4138d1b\nIssued At: 2027-01-01T00:33:45Z\nExpires At: 2027-01-02T00:33:45Z\nPurpose: Public proof of wallet control only; no transaction, approval or delegation\nI AM HERE ∴ NOW",
+  "signature": "0xf00136618a37b5715158da23cacf570120546a15be9ff007ea29f8d292edb4532c5d0e8f35352d0597105989aa86b3ec73a0badbdce6fbf53db2b64d2a793bdf1c"
 }
