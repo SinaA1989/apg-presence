@@ -1,0 +1,8 @@
+{
+  "name": "spring-mode-2fd2",
+  "main": "research/apg-worker-preview/worker.mjs",
+  "compatibility_date": "2025-10-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true
+}
